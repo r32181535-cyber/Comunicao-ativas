@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Comunicação Ativa — Reportagens</title>
+  <meta name="description" content="Site escolar para reportagens — Comunicação Ativa" />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#7dd3fc; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);
+      --radius:12px; --maxw:1100px; --container-pad:24px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; background:linear-gradient(180deg,#071022 0%,var(--bg) 100%); color: #e6eef8; -webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--maxw); margin:36px auto; padding:var(--container-pad)}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:700;color:#04263a}
+    nav{display:flex;gap:18px}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .cta{background:var(--accent);color:#04263a;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:28px;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:var(--radius);box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    h1{font-size:28px;margin:0 0 12px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .features{display:flex;gap:12px;flex-wrap:wrap}
+    .feature{flex:1 1 180px;background:var(--glass);padding:12px;border-radius:10px}
+    .btn-row{display:flex;gap:12px;margin-top:18px}
+    .btn{padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn-outline{border:1px solid rgba(255,255,255,0.06);color:var(--accent)}
+
+    /* galeria */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+    .gallery img, .gallery video{width:100%;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.4);}
+
+    /* form */
+    form{display:flex;flex-direction:column;gap:10px}
+    input, textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+    textarea{min-height:110px;resize:vertical}
+
+    footer{margin-top:28px;color:var(--muted);font-size:13px;padding:12px 0;text-align:center}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">CA</div>
+        <div>
+          <div style="font-weight:800">Comunicação Ativa</div>
+          <div style="font-size:12px;color:var(--muted)">Site escolar de reportagens</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#features">Reportagens</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Contato</a>
+        <a class="cta" href="#contato">Participar</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="card">
+        <h1>Comunicação Ativa — Reportagens escolares</h1>
+        <p class="lead">Um espaço para compartilhar notícias, trabalhos e projetos de comunicação produzidos pelos alunos.</p>
+
+        <div class="features" id="features">
+          <div class="feature">
+            <strong>Reportagens</strong>
+            <div style="color:var(--muted);font-size:13px">Conteúdo feito pelos estudantes, com foco em temas atuais.</div>
+          </div>
+          <div class="feature">
+            <strong>Projetos</strong>
+            <div style="color:var(--muted);font-size:13px">Exposição de trabalhos escolares de comunicação.</div>
+          </div>
+          <div class="feature">
+            <strong>Aprendizado</strong>
+            <div style="color:var(--muted);font-size:13px">Prática de jornalismo, escrita e mídia digital.</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn" href="#contato" style="background:var(--accent);color:#04263a">Enviar matéria</a>
+          <a class="btn btn-outline" href="#galeria">Ver galeria</a>
+        </div>
+
+        <section style="margin-top:18px" id="galeria">
+          <h2>Galeria de Fotos e Vídeos</h2>
+          <p class="lead">Confira registros de eventos, entrevistas e atividades escolares.</p>
+          <div class="gallery">
+            <img src="https://placehold.co/400x250" alt="Foto de exemplo 1">
+            <img src="https://placehold.co/400x250" alt="Foto de exemplo 2">
+            <video controls>
+              <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+              Seu navegador não suporta vídeo.
+            </video>
+            <img src="https://placehold.co/400x250" alt="Foto de exemplo 3">
+          </div>
+        </section>
+      </section>
+
+      <aside class="card">
+        <h3 style="margin-top:0">Envie sua reportagem</h3>
+        <form id="contato">
+          <input type="text" name="nome" placeholder="Seu nome" required />
+          <input type="email" name="email" placeholder="Seu email" required />
+          <textarea name="mensagem" placeholder="Cole aqui sua reportagem ou sugestão" required></textarea>
+          <button type="submit" class="btn" style="background:var(--accent);color:#04263a">Enviar</button>
+        </form>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px">Ou envie um email para: comunicacao@escola.com</div>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="ano"></span> Comunicação Ativa • Projeto escolar de reportagens
+    </footer>
+  </div>
+
+  <script>
+    // Small JS: set year and handle form locally
+    document.getElementById('ano').textContent = new Date().getFullYear();
+    document.querySelector('form').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Obrigado por enviar! Esta demonstração não envia mensagens. Personalize o form para conectar a um backend.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
+
+
+
